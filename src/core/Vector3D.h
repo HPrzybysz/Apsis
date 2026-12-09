@@ -11,7 +11,6 @@
 
 
 struct Vector3D {
-    public:
     double x, y, z;
 
     constexpr Vector3D() = default;
