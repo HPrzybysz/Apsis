@@ -7,10 +7,10 @@
 
 #include <vector>
 
-#include "CelestialObject.h"
+#include "CelestialBody.h"
 #include "Vector3D.h"
 
-class CelestialBody; //forward dec.
+//class CelestialBody; //forward dec.
 
 class Orbit {
 private:
@@ -36,7 +36,7 @@ private:
             double eccentricity,
             double inclination,
             double longitudeOfAscendingNode,
-            double argumentOfPeriapsis,
+            double argumentOfPeriapsisRad,
             double meanAnomalyAtEpoch = 0.0
         );
 

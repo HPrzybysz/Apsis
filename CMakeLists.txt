@@ -22,8 +22,8 @@ add_executable(Apsis src/main.cpp
         src/core/Orbit.h
         src/core/SpaceObject.cpp
         src/core/SpaceObject.h
-        src/core/CelestialObject.cpp
-        src/core/CelestialObject.h
+        src/core/CelestialBody.cpp
+        src/core/CelestialBody.h
         src/core/Spacecraft.cpp
         src/core/Spacecraft.h
         src/core/Debris.cpp

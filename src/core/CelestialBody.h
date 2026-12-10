@@ -6,7 +6,7 @@
 #define APSIS_CELESTIALOBJECT_H
 
 
-class CelestialObject {
+class CelestialBody {
 };
 
 
