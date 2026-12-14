@@ -4,7 +4,6 @@
 
 #include "SpaceObject.h"
 #include "CelestialBody.h"
-#include "utility"
 
 SpaceObject::SpaceObject(std::string id, std::string name, std::unique_ptr<Orbit> orbit):
 m_id(std::move(id)), m_name(std::move(name)), m_position(Vector3D::zero()), m_velocity(Vector3D::zero()), m_orbit(std::move(orbit))
@@ -28,8 +27,7 @@ double SpaceObject::getAltitudeAboveParent() const {
     }
 
     const CelestialBody* parent = m_orbit->getParentBody();
-    //TODO: getPosition() and getRadius()
-    //double distanceToCenter = m_position.distanceTo(parent->getPosition());
-    //return distanceToCenter - parent->getRadius();
+    double distanceToCenter = m_position.distanceTo(parent->getPosition());
+    return distanceToCenter - parent->getRadius();
 }
 
