@@ -5,10 +5,9 @@
 #ifndef APSIS_SPACEOBJECT_H
 #define APSIS_SPACEOBJECT_H
 
-#pragma once
-
 #include <string>
 #include <memory>
+#include <utility>
 #include "Vector3D.h"
 #include "Orbit.h"
 
@@ -21,7 +20,6 @@ enum class ObjectType {
 };
 
 class SpaceObject {
-private:
     std::string m_id;
     std::string m_name;
 

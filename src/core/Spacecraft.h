@@ -5,7 +5,6 @@
 #ifndef APSIS_SPACECRAFT_H
 #define APSIS_SPACECRAFT_H
 
-#pragma once
 
 #include <string>
 #include <algorithm>

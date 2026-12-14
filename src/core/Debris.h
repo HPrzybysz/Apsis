@@ -5,7 +5,6 @@
 #ifndef APSIS_DEBRIS_H
 #define APSIS_DEBRIS_H
 
-#pragma once
 #include <string>
 #include <stdexcept>
 #include <utility>
