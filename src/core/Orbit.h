@@ -7,14 +7,11 @@
 
 #include <vector>
 
-#include "CelestialBody.h"
 #include "Vector3D.h"
 
-//class CelestialBody; //forward dec.
+class CelestialBody; //forward dec.
 
 class Orbit {
-private:
-    //to be implemented
     const CelestialBody* m_parentBody;
     double m_semiMajorAxis; //'a' (meters)
     double m_eccentricity; // 'e' (range 0-1)
