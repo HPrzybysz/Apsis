@@ -27,7 +27,9 @@ add_executable(Apsis src/main.cpp
         src/core/Spacecraft.cpp
         src/core/Spacecraft.h
         src/core/Debris.cpp
-        src/core/Debris.h)
+        src/core/Debris.h
+        src/simulation/SolarSystem.cpp
+        src/simulation/SolarSystem.h)
 target_link_libraries(Apsis
         Qt::Core
         Qt::Gui
