@@ -11,6 +11,8 @@ find_package(Qt6 COMPONENTS
         Core
         Gui
         Widgets
+        OpenGL
+        OpenGLWidgets
         REQUIRED)
 
 add_executable(Apsis src/main.cpp
@@ -29,11 +31,16 @@ add_executable(Apsis src/main.cpp
         src/core/Debris.cpp
         src/core/Debris.h
         src/simulation/SolarSystem.cpp
-        src/simulation/SolarSystem.h)
+        src/simulation/SolarSystem.h
+        src/ui/TrackingViewport3D.cpp
+        src/ui/TrackingViewport3D.h)
 target_link_libraries(Apsis
         Qt::Core
         Qt::Gui
         Qt::Widgets
+        Qt::OpenGL
+        Qt::OpenGLWidgets
+        opengl32
 )
 
 if (WIN32 AND NOT DEFINED CMAKE_TOOLCHAIN_FILE)
