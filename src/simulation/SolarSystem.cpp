@@ -33,7 +33,7 @@ SpaceObject* SolarSystem::addObject(std::unique_ptr<SpaceObject> object) {
     SpaceObject* rawPtr = object.get();
 
     if (rawPtr->getType() == ObjectType::Star) {
-        m_centralStar = dynamic_cast<CelestialBody*>(rawPtr); //if doesnt work replace with static_cast
+        m_centralStar = dynamic_cast<CelestialBody*>(rawPtr);
     }
 
     if (const Orbit* orbit = rawPtr->getOrbit()) {
@@ -72,13 +72,11 @@ void SolarSystem::loadRealSolarSystem() {
     //====================================================================
     //                        Solar System Bodies
     //====================================================================
-    //
-    //Data from NASA.com and Wikipedia
 
     // ========================
     // SUN
     // ========================
-    auto* sun = static_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
+    auto* sun = dynamic_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
         "star_sun", "Sun", ObjectType::Star,
         1.98847e30, 6.9634e8, 1.0e16, "#FDB813", nullptr, 7.25 * degToRad, 2192832.0
     )));
@@ -104,7 +102,7 @@ void SolarSystem::loadRealSolarSystem() {
     ));
 
     //Earth
-    auto* earth = static_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
+    auto* earth = dynamic_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
         "planet_earth", "Earth", ObjectType::Planet,
         5.972168e24, 6.371e6, 9.24e8, "#3B82F6",
         std::make_unique<Orbit>(sun, 1.000001018 * AU, 0.0167086, 0.00005 * degToRad, -11.26064 * degToRad, 114.20783 * degToRad, 358.617 * degToRad),
@@ -135,7 +133,7 @@ void SolarSystem::loadRealSolarSystem() {
     ));
 
     // Mars
-    auto* mars = static_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
+    auto* mars = dynamic_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
         "planet_mars", "Mars", ObjectType::Planet,
         6.4171e23, 3.3895e6, 5.77e8, "#EF4444",
         std::make_unique<Orbit>(sun, 1.523679 * AU, 0.0934, 1.850 * degToRad, 49.558 * degToRad, 286.502 * degToRad, 19.412 * degToRad),
@@ -160,7 +158,7 @@ void SolarSystem::loadRealSolarSystem() {
     // ========================
 
     //Jupiter
-    auto* jupiter = static_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
+    auto* jupiter = dynamic_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
         "planet_jupiter", "Jupiter", ObjectType::Planet,
         1.8982e27, 6.9911e7, 4.82e10, "#F97316",
         std::make_unique<Orbit>(sun, 5.2044 * AU, 0.0489, 1.303 * degToRad, 100.464 * degToRad, 273.867 * degToRad, 20.020 * degToRad),
@@ -193,7 +191,7 @@ void SolarSystem::loadRealSolarSystem() {
     ));
 
     //Saturn
-    auto* saturn = static_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
+    auto* saturn = dynamic_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
         "planet_saturn", "Saturn", ObjectType::Planet,
         5.6834e26, 5.8232e7, 5.48e10, "#FBBF24",
         std::make_unique<Orbit>(sun, 9.5826 * AU, 0.0565, 2.485 * degToRad, 113.665 * degToRad, 339.392 * degToRad, 317.020 * degToRad),
@@ -214,7 +212,7 @@ void SolarSystem::loadRealSolarSystem() {
     ));
 
     //Uranus
-    auto* uranus = static_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
+    auto* uranus = dynamic_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
         "planet_uranus", "Uranus", ObjectType::Planet,
         8.6810e25, 2.5362e7, 5.18e10, "#38BDF8",
         std::make_unique<Orbit>(sun, 19.2184 * AU, 0.04717, 0.773 * degToRad, 74.006 * degToRad, 96.998857 * degToRad, 142.2386 * degToRad),
@@ -235,7 +233,7 @@ void SolarSystem::loadRealSolarSystem() {
     ));
 
     //Neptune
-    auto* neptune = static_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
+    auto* neptune = dynamic_cast<CelestialBody*>(addObject(std::make_unique<CelestialBody>(
         "planet_neptune", "Neptune", ObjectType::Planet,
         1.02413e26, 2.4622e7, 8.66e10, "#2563EB",
         std::make_unique<Orbit>(sun, 30.11 * AU, 0.008678, 1.770 * degToRad, 131.784 * degToRad, 276.336 * degToRad, 256.228 * degToRad),
@@ -260,7 +258,7 @@ bool SolarSystem::loadFromJsonFile(const std::string& filePath, std::string* err
     QJsonParseError parseError;
     QJsonDocument doc = QJsonDocument::fromJson(file.readAll(), &parseError);
     if (parseError.error != QJsonParseError::NoError || !doc.isObject()) {
-        if (errorMessage) *errorMessage = "JSON Parse Error: " + parseError.errorString().toStdString();
+        if (errorMessage) *errorMessage = "JSON parse error: " + parseError.errorString().toStdString();
         return false;
     }
 

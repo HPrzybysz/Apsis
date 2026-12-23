@@ -40,7 +40,7 @@ public:
     //adds an object and sets m_centralStar if Star and registers it with its parent CelestialBody
     SpaceObject* addObject(std::unique_ptr<SpaceObject> object);
 
-    //populates the real Solar System
+    //populates simulation with real Solar System
     void loadRealSolarSystem();
 
     //custom planetary/spacecraft setup from a JSON file (returns true on success)
