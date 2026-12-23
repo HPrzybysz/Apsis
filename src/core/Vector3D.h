@@ -16,7 +16,7 @@ struct Vector3D {
     constexpr Vector3D() = default;
     constexpr Vector3D(double x, double y, double z) : x(x), y(y), z(z) {}
 
-    //arithmetic operations:
+    //arithmetic operations (operator overloads):
     constexpr Vector3D operator+(const Vector3D& other) const {
         return{x + other.x, y + other.y, z + other.z};
     }

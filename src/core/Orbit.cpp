@@ -24,7 +24,7 @@ Orbit::Orbit(const CelestialBody* parent,
     m_meanAnomalyAtEpoch(meanAnomalyAtEpoch)
     {
         if (!m_parentBody) {
-            throw std::invalid_argument("Orbit requirest valid CelestialBody");
+            throw std::invalid_argument("Orbit requires valid CelestialBody");
         }
         if (m_semiMajorAxis <= 0.0) {
             throw std::invalid_argument("SemiMajorAxis must be greater/equal 0");
@@ -45,7 +45,7 @@ double Orbit::solveKeplerEq(double meanAnomaly) const {
 
     double E = (m_eccentricity < 0.8) ? M : std::numbers::pi;
 
-    // Newton-Raphson
+    // Newton-Raphson equation
     constexpr int maxIterations = 30;
     constexpr double tolerance = 1e-10;
 

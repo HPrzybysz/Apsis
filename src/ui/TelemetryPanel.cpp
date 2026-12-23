@@ -87,14 +87,33 @@ void TelemetryPanel::refreshTelemetry() {
 
     //object type
     QString typeStr = "Unknown";
+    bool isCrashed = false;
     switch (m_currentObject->getType()) {
         case ObjectType::Star:       typeStr = "Star (Central Body)"; break;
         case ObjectType::Planet:     typeStr = "Planet"; break;
         case ObjectType::Moon:       typeStr = "Natural satellite (Moon)"; break;
-        case ObjectType::Spacecraft: typeStr = "Active spacecraft"; break;
+        case ObjectType::Spacecraft: {
+            const auto* ship = dynamic_cast<const Spacecraft*>(m_currentObject);
+            if (ship) {
+                switch (ship->getStatus()) {
+                    case VesselStatus::Active:     typeStr = "Active spacecraft"; break;
+                    case VesselStatus::Standby:    typeStr = "Spacecraft (Standby)"; break;
+                    case VesselStatus::OutOfFuel:  typeStr = "Spacecraft (Out of Fuel)"; break;
+                    case VesselStatus::SignalLost: typeStr = "Spacecraft (Signal Lost)"; break;
+                    case VesselStatus::Crashed:
+                        typeStr = "Spacecraft (Crashed)";
+                        isCrashed = true;
+                        break;
+                }
+            } else {
+                typeStr = "Spacecraft";
+            }
+            break;
+        }
         case ObjectType::Debris:     typeStr = "Orbital debris"; break;
     }
     m_typeLabel->setText(typeStr);
+    m_typeLabel->setStyleSheet(isCrashed ? "color: #F87171; font-weight: bold;" : "color: #9CA3AF;");
 
     // Orbital & Live Telemetry
     if (const Orbit* orbit = m_currentObject->getOrbit()) {

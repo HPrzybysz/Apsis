@@ -21,10 +21,10 @@ class Orbit {
     double m_meanAnomalyAtEpoch; //'M0' (radians)
     double m_orbitalPeriod; //'T' (s)
 
-    //helper solve for Keplers equation
+    //helper: solve for Keplers equation
     double solveKeplerEq(double meanAnomaly) const;
 
-    //helper rotate 2D vector to 3D
+    //helper: rotate 2D vector to 3D
     Vector3D perifocalToWorld(double xOrb, double yOrb) const;
 
     public:
@@ -40,7 +40,7 @@ class Orbit {
     Vector3D calculatePositionAtTime(double simTime) const;
     Vector3D calculateVelocityAtTime(double simTime) const;
 
-    // Generates 3D polyline points for rendering the closed orbit loop in OpenGL
+    //generates 3D polyline points for rendering the closed orbit loop in OpenGL
     std::vector<Vector3D> generateOrbitPathPoints(int segments = 128) const;
 
     //Orbital telemetry getters

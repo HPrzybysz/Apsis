@@ -18,7 +18,6 @@ find_package(Qt6 COMPONENTS
 add_executable(Apsis src/main.cpp
         src/main.cpp
         src/main.cpp
-        src/core/Vector3D.cpp
         src/core/Vector3D.h
         src/core/Orbit.cpp
         src/core/Orbit.h
@@ -33,7 +32,13 @@ add_executable(Apsis src/main.cpp
         src/simulation/SolarSystem.cpp
         src/simulation/SolarSystem.h
         src/ui/TrackingViewport3D.cpp
-        src/ui/TrackingViewport3D.h)
+        src/ui/TrackingViewport3D.h
+        src/ui/TelemetryPanel.cpp
+        src/ui/TelemetryPanel.h
+        src/ui/AddSpacecraftDialog.cpp
+        src/ui/AddSpacecraftDialog.h
+        src/ui/MainWindow.cpp
+        src/ui/MainWindow.h)
 target_link_libraries(Apsis
         Qt::Core
         Qt::Gui
