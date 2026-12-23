@@ -1,0 +1,206 @@
+{
+  "systemName": "TRAPPIST-1 Exoplanet System",
+  "objects": [
+    {
+      "id": "star_trappist1",
+      "name": "TRAPPIST-1",
+      "type": "Star",
+      "mass": 1.787e29,
+      "radius": 8.299e7,
+      "soiRadius": 1.0e14,
+      "hexColor": "#DC2626",
+      "axialTiltDeg": 0.0,
+      "rotationPeriodSec": 285120.0
+    },
+    {
+      "id": "planet_trappist1b",
+      "name": "TRAPPIST-1b",
+      "type": "Planet",
+      "mass": 8.206e24,
+      "radius": 7.110e6,
+      "soiRadius": 4.4e7,
+      "hexColor": "#EA580C",
+      "axialTiltDeg": 0.0,
+      "rotationPeriodSec": 130540.0,
+      "orbit": {
+        "parentId": "star_trappist1",
+        "semiMajorAxis": 1.7264e9,
+        "eccentricity": 0.00622,
+        "inclinationDeg": 0.35,
+        "lanDeg": 12.0,
+        "argPeriapsisDeg": 45.0,
+        "meanAnomalyDeg": 0.0
+      }
+    },
+    {
+      "id": "planet_trappist1c",
+      "name": "TRAPPIST-1c",
+      "type": "Planet",
+      "mass": 7.812e24,
+      "radius": 6.989e6,
+      "soiRadius": 5.9e7,
+      "hexColor": "#F59E0B",
+      "axialTiltDeg": 0.0,
+      "rotationPeriodSec": 209250.0,
+      "orbit": {
+        "parentId": "star_trappist1",
+        "semiMajorAxis": 2.3636e9,
+        "eccentricity": 0.00654,
+        "inclinationDeg": 0.22,
+        "lanDeg": 68.0,
+        "argPeriapsisDeg": 110.0,
+        "meanAnomalyDeg": 52.0
+      }
+    },
+    {
+      "id": "planet_trappist1d",
+      "name": "TRAPPIST-1d",
+      "type": "Planet",
+      "mass": 2.317e24,
+      "radius": 5.020e6,
+      "soiRadius": 5.5e7,
+      "hexColor": "#D6D3D1",
+      "axialTiltDeg": 0.0,
+      "rotationPeriodSec": 349890.0,
+      "orbit": {
+        "parentId": "star_trappist1",
+        "semiMajorAxis": 3.3315e9,
+        "eccentricity": 0.00837,
+        "inclinationDeg": 0.09,
+        "lanDeg": 140.0,
+        "argPeriapsisDeg": 205.0,
+        "meanAnomalyDeg": 128.0
+      }
+    },
+    {
+      "id": "planet_trappist1e",
+      "name": "TRAPPIST-1e",
+      "type": "Planet",
+      "mass": 4.133e24,
+      "radius": 5.861e6,
+      "soiRadius": 8.8e7,
+      "hexColor": "#38BDF8",
+      "axialTiltDeg": 0.0,
+      "rotationPeriodSec": 527130.0,
+      "orbit": {
+        "parentId": "star_trappist1",
+        "semiMajorAxis": 4.3757e9,
+        "eccentricity": 0.00510,
+        "inclinationDeg": 0.07,
+        "lanDeg": 215.0,
+        "argPeriapsisDeg": 300.0,
+        "meanAnomalyDeg": 205.0
+      }
+    },
+    {
+      "id": "planet_trappist1f",
+      "name": "TRAPPIST-1f",
+      "type": "Planet",
+      "mass": 6.205e24,
+      "radius": 6.658e6,
+      "soiRadius": 1.3e8,
+      "hexColor": "#60A5FA",
+      "axialTiltDeg": 0.0,
+      "rotationPeriodSec": 795460.0,
+      "orbit": {
+        "parentId": "star_trappist1",
+        "semiMajorAxis": 5.7580e9,
+        "eccentricity": 0.01007,
+        "inclinationDeg": 0.14,
+        "lanDeg": 285.0,
+        "argPeriapsisDeg": 15.0,
+        "meanAnomalyDeg": 274.0
+      }
+    },
+    {
+      "id": "planet_trappist1g",
+      "name": "TRAPPIST-1g",
+      "type": "Planet",
+      "mass": 7.889e24,
+      "radius": 7.193e6,
+      "soiRadius": 1.7e8,
+      "hexColor": "#818CF8",
+      "axialTiltDeg": 0.0,
+      "rotationPeriodSec": 1067290.0,
+      "orbit": {
+        "parentId": "star_trappist1",
+        "semiMajorAxis": 7.0057e9,
+        "eccentricity": 0.00208,
+        "inclinationDeg": 0.12,
+        "lanDeg": 330.0,
+        "argPeriapsisDeg": 92.0,
+        "meanAnomalyDeg": 332.0
+      }
+    },
+    {
+      "id": "planet_trappist1h",
+      "name": "TRAPPIST-1h",
+      "type": "Planet",
+      "mass": 1.947e24,
+      "radius": 4.810e6,
+      "soiRadius": 1.4e8,
+      "hexColor": "#94A3B8",
+      "axialTiltDeg": 0.0,
+      "rotationPeriodSec": 1621710.0,
+      "orbit": {
+        "parentId": "star_trappist1",
+        "semiMajorAxis": 9.2586e9,
+        "eccentricity": 0.00567,
+        "inclinationDeg": 0.21,
+        "lanDeg": 48.0,
+        "argPeriapsisDeg": 175.0,
+        "meanAnomalyDeg": 90.0
+      }
+    },
+    {
+      "id": "vessel_exo_surveyor",
+      "name": "Exo-Surveyor I",
+      "type": "Spacecraft",
+      "missionName": "TRAPPIST Atmospheric Survey",
+      "dryMass": 2400.0,
+      "maxFuelMass": 1200.0,
+      "orbit": {
+        "parentId": "planet_trappist1b",
+        "semiMajorAxis": 8.5e6,
+        "eccentricity": 0.01,
+        "inclinationDeg": 45.0,
+        "lanDeg": 0.0,
+        "argPeriapsisDeg": 0.0,
+        "meanAnomalyDeg": 90.0
+      }
+    },
+    {
+      "id": "vessel_veritas_e",
+      "name": "Veritas-E",
+      "type": "Spacecraft",
+      "missionName": "Habitable Zone Relay",
+      "dryMass": 3800.0,
+      "maxFuelMass": 1600.0,
+      "orbit": {
+        "parentId": "planet_trappist1e",
+        "semiMajorAxis": 6.8e6,
+        "eccentricity": 0.002,
+        "inclinationDeg": 28.5,
+        "lanDeg": 120.0,
+        "argPeriapsisDeg": 30.0,
+        "meanAnomalyDeg": 15.0
+      }
+    },
+    {
+      "id": "debris_veritas_fairing",
+      "name": "Veritas Fairing",
+      "type": "Debris",
+      "originVessel": "Veritas-E",
+      "mass": 145.0,
+      "orbit": {
+        "parentId": "planet_trappist1e",
+        "semiMajorAxis": 7.4e6,
+        "eccentricity": 0.03,
+        "inclinationDeg": 32.0,
+        "lanDeg": 124.0,
+        "argPeriapsisDeg": 42.0,
+        "meanAnomalyDeg": 195.0
+      }
+    }
+  ]
+}

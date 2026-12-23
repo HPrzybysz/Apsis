@@ -17,7 +17,8 @@ enum class VesselStatus {
     Active,
     Standby,
     OutOfFuel,
-    SignalLost
+    SignalLost,
+    Crashed
 };
 
 class Spacecraft :public SpaceObject {
@@ -27,6 +28,7 @@ class Spacecraft :public SpaceObject {
     double m_maxFuelMass; //max propellant capacity in kg
     VesselStatus m_status;
     bool m_isTracked; //toggle highlighted/priority
+    Vector3D m_impactOffset; //offset from parent center after crash
 
     public:
     Spacecraft
@@ -41,6 +43,7 @@ class Spacecraft :public SpaceObject {
     );
 
     ObjectType getType() const override {return ObjectType::Spacecraft;}
+    void update(double simTime) override;
 
     //getters
     const std::string& getMissionName() const {return m_missionName;}
